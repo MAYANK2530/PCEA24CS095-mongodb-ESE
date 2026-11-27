@@ -1,0 +1,84 @@
+Scenario 2.1 – Library Members output --
+
+
+
+test> | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | {
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b08ff5fde3475b68aa23f02'),
+    '1': ObjectId('6b08ff5fde3475b68aa23f03'),
+    '2': ObjectId('6b08ff5fde3475b68aa23f04'),
+    '3': ObjectId('6b08ff5fde3475b68aa23f05')
+  }
+}
+test> admin    40.00 KiB
+config  108.00 KiB
+local    40.00 KiB
+test     32.00 KiB
+test> categories
+members
+products
+users
+test> | | | [
+  { name: 'Ravi', address: { city: 'Chennai', pin: '600001' } },
+  { name: 'Kumar', address: { city: 'Chennai', pin: '600028' } }
+]
+test> | | | [
+  { name: 'Ravi', borrowed: [ 'Python Basics', 'MongoDB Guide' ] },
+  { name: 'Sita', borrowed: [ 'MongoDB Guide' ] }
+]
+test> | | | | | | | [ { name: 'Ravi' } ]
+test> | | | [ { name: 'Kumar' } ]
+test> | | | {
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+test> 2
+test> true
+
+
+
+Scenario 2.2 – Sales Report outputs ---
+
+test> switched to db sales
+sales> 
+sales> | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | {
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b090185e26742d383583275'),
+    '1': ObjectId('6b090185e26742d383583276'),
+    '2': ObjectId('6b090185e26742d383583277'),
+    '3': ObjectId('6b090185e26742d383583278'),
+    '4': ObjectId('6b090185e26742d383583279'),
+    '5': ObjectId('6b090185e26742d38358327a')
+  }
+}
+sales> | | | | | | | | | | | | | [
+  { orderId: 1, product: 'Laptop' },
+  { orderId: 2, product: 'Mouse' },
+  { orderId: 5, product: 'Headphones' }
+]
+sales> | | | | | | | | | | | [
+  { orderId: 1, customer: 'Arun', lineTotal: 55000 },
+  { orderId: 2, customer: 'Divya', lineTotal: 1000 },
+  { orderId: 3, customer: 'Arun', lineTotal: 400 },
+  { orderId: 4, customer: 'Meena', lineTotal: 200 },
+  { orderId: 5, customer: 'Divya', lineTotal: 1500 },
+  { orderId: 6, customer: 'Karthik', lineTotal: 7000 }
+]
+sales> | | | | | | | | | [
+  { _id: 'Electronics', totalQty: 4 },
+  { _id: 'Furniture', totalQty: 2 },
+  { _id: 'Stationery', totalQty: 30 }
+]
+sales> | | | | | | | | | | | | | | | | | | | | | [
+  { _id: 'Electronics', revenue: 57500, avgPrice: 19000 },
+  { _id: 'Furniture', revenue: 7000, avgPrice: 3500 },
+  { _id: 'Stationery', revenue: 600, avgPrice: 25 }
+]
+sales> | | | | | | | | | | | | | | | | | | | [ { _id: 'Arun', spent: 55400 }, { _id: 'Karthik', spent: 7000 } ]
+
+
